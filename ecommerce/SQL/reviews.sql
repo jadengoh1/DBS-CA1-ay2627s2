@@ -53,3 +53,82 @@ BEGIN
     RETURN v_review_id;
 END;
 $$;
+
+CREATE OR REPLACE FUNCTION public.get_reviews(p_member_id INTEGER)
+RETURNS TABLE (
+    id INTEGER,
+    product_id INTEGER,
+    product_name TEXT,
+    rating INTEGER,
+    review_text TEXT,
+    created_at TIMESTAMPTZ,
+    updated_at TIMESTAMPTZ
+)
+LANGUAGE sql
+AS $$
+    SELECT
+        r.id,
+        r.product_id,
+        p.name::TEXT,
+        r.rating,
+        r.review_text,
+        r.created_at,
+        r.updated_at
+    FROM public.review AS r
+    JOIN public.product AS p ON p.id = r.product_id
+    WHERE r.member_id = p_member_id
+    ORDER BY r.updated_at DESC, r.id DESC;
+$$;
+
+CREATE OR REPLACE FUNCTION public.update_review(
+    p_member_id INTEGER,
+    p_review_id INTEGER,
+    p_rating INTEGER,
+    p_review_text TEXT
+)
+RETURNS INTEGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF p_rating IS NULL OR p_rating NOT BETWEEN 1 AND 5 THEN
+        RAISE EXCEPTION 'Rating must be between 1 and 5.';
+    END IF;
+
+    IF p_review_text IS NULL OR p_review_text !~ '[^[:space:]]' THEN
+        RAISE EXCEPTION 'Review text is required.';
+    END IF;
+
+    UPDATE public.review
+    SET rating = p_rating,
+        review_text = BTRIM(p_review_text),
+        updated_at = CURRENT_TIMESTAMP
+    WHERE id = p_review_id
+      AND member_id = p_member_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'You can only update your own reviews, and the review must exist.';
+    END IF;
+
+    RETURN p_review_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.delete_review(
+    p_member_id INTEGER,
+    p_review_id INTEGER
+)
+RETURNS INTEGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    DELETE FROM public.review
+    WHERE id = p_review_id
+      AND member_id = p_member_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'You can only delete your own reviews, and the review must exist.';
+    END IF;
+
+    RETURN p_review_id;
+END;
+$$;

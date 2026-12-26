@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete Review | HydroMax Shop</title>
+  <script src="/review/manage.js" defer></script>
+</head>
+<body>
+  <main>
+    <a href="/review/retrieve/all/">Back to My Reviews</a>
+    <h1>Delete Review</h1>
+    <h2 id="productName"></h2>
+
+    <form id="reviewForm" data-method="DELETE" hidden>
+      <p id="reviewText"></p>
+      <p>Delete this review?</p>
+      <button type="submit">Confirm Delete</button>
+    </form>
+    <p id="reviewMessage" role="status">Loading review…</p>
+  </main>
+</body>
+</html>
