@@ -12,15 +12,16 @@ const getAllProducts = async (req, res) => {
 
 const getProductById = async (req, res) => {
   try {
-    const { id } = req.params;
-    const data = await productModel.getProductWithReviews(id);
-    if (!data.product) {
+    const { product, reviews } = await productModel.getProductWithReviews(req.params.id);
+
+    if (!product) {
       return res.status(404).json({ success: false, message: "Product not found." });
     }
-    res.json({ success: true, ...data });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Server error." });
+
+    return res.json({ success: true, product, reviews });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ success: false, message: "Could not load the product." });
   }
 };
 

@@ -275,6 +275,10 @@ body {
   transform: translateY(-1px);
 }
 
+.btn-review + .btn-review {
+  margin-top: 8px;
+}
+
 /* Skeleton */
 .skeleton {
   background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
@@ -319,3 +323,110 @@ body {
 
 .no-results-icon { font-size: 3rem; margin-bottom: 12px; }
 .no-results h3 { font-size: 1.1rem; margin-bottom: 6px; color: #555; }
+
+/* Product Reviews and Comments */
+.product-reviews {
+  max-width: 920px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  scroll-margin-top: 76px;
+}
+
+.product-reviews > h2 {
+  margin-bottom: 1rem;
+  color: #0f4c75;
+}
+
+.product-review {
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #d5e3ea;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.product-review h3,
+.product-review h4 {
+  margin-bottom: 0.5rem;
+  color: #0f4c75;
+}
+
+.product-review > p {
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.comment-list,
+.comment-replies {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comment-item {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: #f1f7fa;
+  overflow-wrap: anywhere;
+}
+
+.comment-item > p {
+  margin-bottom: 0.5rem;
+  white-space: pre-wrap;
+}
+
+.comment-replies {
+  margin-top: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid #b8d6e4;
+}
+
+.comment-form {
+  margin-top: 0.75rem;
+}
+
+.comment-form label {
+  display: block;
+  font-weight: 600;
+}
+
+.comment-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 4rem;
+  margin: 0.35rem 0 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid #a9c2cf;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.product-reviews button {
+  margin: 0 0.5rem 0.25rem 0;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #1b6ca8;
+  border-radius: 6px;
+  background: #fff;
+  color: #0f4c75;
+  font: inherit;
+  cursor: pointer;
+}
+
+.product-reviews button[type="submit"] {
+  background: #1b6ca8;
+  color: #fff;
+}
+
+.product-reviews button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.product-reviews [role="status"]:empty {
+  display: none;
+}   
+
